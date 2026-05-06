@@ -33,7 +33,7 @@ class TurnoSerializer(serializers.ModelSerializer):
             return value
             
         # inyectamos el codigo que estan intentando registrar en la url de abigail
-        url_abigail = f"http://100.101.189.65:8000/api/pacientes/?codigo_paciente={value}&format=json"
+        url_abigail = f"https://gestionpacientes.onrender.com/api/pacientes/?codigo_paciente={value}&format=json"   
         
         try:
             # hacemos un get automatico al backend de tu compañera

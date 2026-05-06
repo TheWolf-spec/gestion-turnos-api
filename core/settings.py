@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-0$jkg&aruc-5qqw38mavz2&7c4g=y*m9av36rl+1h2sa1zlg0l
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*' ]
+ALLOWED_HOSTS = ['*', 'localhost']
 
 
 # Application definition
@@ -46,9 +46,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware', # <-- CORS bien ubicado
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -80,12 +78,6 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default='postgres://postgres:TU_CONTRASENA_AQUI@localhost:5432/turnos_db',
-        conn_max_age=600
-    )
-}
 
 # DATABASES = {
 #     'default': {
@@ -98,6 +90,14 @@ DATABASES = {
 #     }
 # }
 
+DATABASES = {
+    'default': dj_database_url.config(
+        # Render usará la variable oculta DATABASE_URL que le configuramos antes.
+        # Tu computadora ignorará esa variable y usará este 'default' local.
+        default='postgres://postgres:as@localhost:5432/turnos_db',
+        conn_max_age=600
+    )
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
